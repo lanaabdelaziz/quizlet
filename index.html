@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz App</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:Arial;
+}
+
+body{
+  background:#e8f5e9;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  overflow:hidden;
+}
+
+/* background spheres */
+.sphere{
+  position:absolute;
+  border-radius:50%;
+  background:rgba(76,175,80,0.2);
+  animation:float 7s infinite ease-in-out;
+}
+
+.s1{width:220px;height:220px;top:10%;left:10%;}
+.s2{width:160px;height:160px;bottom:10%;right:10%;}
+.s3{width:120px;height:120px;top:60%;left:70%;}
+
+@keyframes float{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-25px)}
+  100%{transform:translateY(0)}
+}
+
+/* container */
+.container{
+  width:90%;
+  max-width:480px;
+  background:white;
+  padding:20px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.1);
+  position:relative;
+}
+
+/* start */
+.start{
+  text-align:center;
+}
+
+.start button{
+  padding:12px 18px;
+  background:#4caf50;
+  color:white;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.start button:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 15px rgba(76,175,80,0.5);
+}
+
+/* progress */
+.progress{
+  display:flex;
+  gap:4px;
+  margin:15px 0;
+}
+
+.bar{
+  flex:1;
+  height:5px;
+  background:#ccc;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.fill{
+  height:100%;
+  width:0;
+  background:#4caf50;
+}
+
+/* question */
+.question{
+  margin:10px 0;
+}
+
+/* options */
+.option{
+  padding:10px;
+  border:1px solid #ccc;
+  border-radius:10px;
+  margin:8px 0;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.option:hover{
+  transform:scale(1.03);
+  box-shadow:0 0 10px rgba(76,175,80,0.3);
+}
+
+.correct{
+  background:#66bb6a;
+  color:white;
+}
+
+.wrongOpt{
+  background:#ef5350;
+  color:white;
+}
+
+/* buttons */
+.buttons{
+  display:flex;
+  gap:5px;
+  margin-top:10px;
+}
+
+button{
+  flex:1;
+  padding:8px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.show{background:#ffb300;}
+.submit{background:#2e7d32;color:white;}
+
+/* result */
+.result{
+  text-align:center;
+}
+
+/* mobile fix */
+@media (max-width:480px){
+  .container{
+    width:92%;
+    padding:15px;
+  }
+
+  .option{
+    font-size:14px;
+    padding:12px;
+  }
+
+  .buttons button{
+    font-size:13px;
+  }
+
+  .question{
+    font-size:16px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sphere s1"></div>
+<div class="sphere s2"></div>
+<div class="sphere s3"></div>
+
+<div class="container">
+
+<!-- START SCREEN -->
+<div id="startScreen" class="start">
+  <h2>Programming Quiz</h2>
+  <button onclick="startQuiz()">Start</button>
+</div>
+
+<!-- QUIZ SCREEN -->
+<div id="quizScreen" style="display:none;">
+  <div class="progress" id="progressBar"></div>
+
+  <h3 class="question" id="question"></h3>
+
+  <div id="options"></div>
+
+  <div class="buttons">
+    <button class="show" onclick="showAnswer()">Show Answer</button>
+    <button class="submit" onclick="submitQuiz()">Submit</button>
+  </div>
+</div>
+
+<!-- RESULT SCREEN -->
+<div id="resultScreen" class="result" style="display:none;">
+  <h2 id="scoreText"></h2>
+  <h3 id="rankText"></h3>
+
+  <button class="submit" onclick="restartQuiz()">Restart</button>
+</div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
